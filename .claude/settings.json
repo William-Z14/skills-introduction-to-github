@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git pull --ff-only 2>/dev/null || echo 'Hermes: 无法快进合并(可能有分叉),跳过自动 pull'"
+          }
+        ]
+      }
+    ]
+  }
+}
