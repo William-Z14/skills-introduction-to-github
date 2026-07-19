@@ -5,7 +5,7 @@ set -euo pipefail
 msg="${1:-hermes: save learning}"
 branch="$(git rev-parse --abbrev-ref HEAD)"
 
-if git diff --quiet && git diff --cached --quiet; then
+if [ -z "$(git status --porcelain)" ]; then
   echo "Hermes: 没有需要保存的改动。"
   exit 0
 fi
